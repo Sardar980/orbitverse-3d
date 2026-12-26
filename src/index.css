@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #03050a;
+  --bg-glass: rgba(8, 12, 20, 0.74);
+  --bg-glass-strong: rgba(8, 12, 20, 0.88);
+  --border-hairline: rgba(255, 255, 255, 0.1);
+  --border-hairline-strong: rgba(255, 255, 255, 0.2);
+  --ink-primary: #f3f6fa;
+  --ink-secondary: #9ba7b8;
+  --ink-muted: #64748b;
+  --accent-solar: #e5a94c;
+  --accent-cyan: #6ec5e9;
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-void);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Observatory Glass Surfaces with subtle depth */
+.hud-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(13, 19, 31, 0.78) 0%,
+    rgba(7, 11, 19, 0.84) 100%
+  );
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  border: 1px solid var(--border-hairline);
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.hud-pill {
+  background: rgba(10, 15, 25, 0.74);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-hairline);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Custom thin scrollbars inside telemetry drawer */
+.cosmic-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.cosmic-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.cosmic-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+.cosmic-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Subtle sector warp transition veil */
+@keyframes warpFlash {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.78;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.sector-warp-veil {
+  animation: warpFlash 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Custom clean range input for astrophysics controls */
+input[type='range'].astro-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+}
+
+input[type='range'].astro-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--accent-solar);
+  border: 2px solid #080c14;
+  cursor: pointer;
+  transition: transform 140ms ease, background-color 140ms ease;
+}
+
+input[type='range'].astro-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+  background: #f2be6b;
+}
+
+input[type='range'].astro-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--accent-solar);
+  border: 2px solid #080c14;
+  cursor: pointer;
+}
